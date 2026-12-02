@@ -23,7 +23,7 @@ SAGE is the most complete planner in embodiplan. It splits a task into sub-goals
     - [`robot_prompt.system_prompts`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/robot_prompt.py#L144-L164), [`MemoryRetriever.retrieve`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/memory_retriever.py#L322-L338)
 
 !!! warning "Default host"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org` (`embodiplan/base.py:23`). Pass `host="http://localhost:11434"` for a local Ollama server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`. The examples on this page set `host=` and never call a server: they replace `_chat`.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` (`embodiplan/base.py:23`). Pass `host="http://localhost:11434"` for a local Ollama server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`. The examples on this page set `host=` and never call a server: they replace `_chat`.
 
 ## SAGE
 

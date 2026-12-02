@@ -22,7 +22,7 @@ When a step of a plan fails at run time, most planners in embodiplan ask the LLM
 This page assumes you know how SAGE makes its first plan (decompose, expand, gate, refine). That is on [SAGE, planning](sage.md). For why replanning matters in general, see [Replanning](../concepts/replanning.md). The state and the rule codes are in [Symbolic state](../concepts/symbolic-state.md).
 
 !!! warning "The default host"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org`. For a local server pass `host=`, for example `http://localhost:11434`. The examples below never call a server: they replace the LLM call.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. For a remote server pass `host=` with its URL. The examples below never call a server: they replace the LLM call.
 
 ## replan: repair one sub-goal
 

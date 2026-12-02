@@ -9,7 +9,7 @@ description + visible objects, it generates a step-by-step action plan.
 import embodiplan
 
 # Via registry (recommended)
-planner = embodiplan.get("ReAct", host="http://ollama.aistations.org", model="llama3.2")
+planner = embodiplan.get("ReAct", host="http://localhost:11434", model="llama3.2")   # host= is optional: this is the default
 steps, metrics = planner.generate_plan(
     task="Make a cup of coffee using the coffee machine",
     obs="Kitchen scene loaded.",
@@ -66,7 +66,7 @@ Configured per planner via constructor args:
 
 ```python
 planner = embodiplan.get("ReAct",
-    host="http://ollama.aistations.org",   # Ollama URL
+    host="http://localhost:11434",   # Ollama URL (the default; pass another for a remote server)
     model="llama3.2",
     provider="ollama",                      # "ollama" | "openai" | "gemini"
     api_key="",                             # for openai/gemini

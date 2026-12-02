@@ -20,7 +20,7 @@ LLM+P is a different kind of planner. The LLM does not write the plan. It writes
     - [`LLMPPlanner`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/llmp.py#L492-L708)
     - [`pddl/household_domain.pddl`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/pddl/household_domain.pddl)
 
-The method follows "LLM+P" by Liu et al. (2023); the file header cites arXiv:2304.11477. Registry key `"LLM+P"`. All planners share the plan format in [Plan format and metrics](../concepts/plan-format.md). A planner built without `host=` sends its prompts to the default host `http://ollama.aistations.org`; pass `host=` (for example `http://localhost:11434`) for a local server.
+The method follows "LLM+P" by Liu et al. (2023); the file header cites arXiv:2304.11477. Registry key `"LLM+P"`. All planners share the plan format in [Plan format and metrics](../concepts/plan-format.md). A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`; pass `host=` for a remote server.
 
 ```mermaid
 flowchart TD

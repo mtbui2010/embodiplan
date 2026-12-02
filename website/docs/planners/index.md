@@ -18,8 +18,8 @@ embodiplan has 11 planners. They all take a task and a description of the scene,
     - [`BasePlanner`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L526-L625): the shared interface
     - Each planner's file is in the table.
 
-!!! warning "The default host is a remote server"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). For a local server pass `host=` (for example `http://localhost:11434`). The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
+!!! warning "The default host is the local Ollama"
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). For a remote server pass `host=` with its URL. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
 
 ## The families
 

@@ -118,7 +118,7 @@ Each planner page has the exact prompts, the code link and an example in its `re
     - **The world state is not checked in strategies A and B.** Only SAGE (local) and SayCan track a symbolic state across a replan. For the others the LLM must infer the state from the text.
     - **`extra` is empty for Direct, the LLM Router and SayCan.** Do not read `metrics.extra[...]` without a default. `extra` is also not part of `PlanMetrics.to_dict()` ([Plan format and metrics](plan-format.md)).
     - **Cost.** Strategy B costs as much as a new plan. See [LLM calls and cost](llm-calls.md) for the per-planner call counts; no latency or token number is given here because none was measured.
-    - **Host.** A planner built without `host=` sends its prompts to `http://ollama.aistations.org`. Pass `host=` (for example `http://localhost:11434`) for a local server.
+    - **Host.** A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. Pass `host=` for a remote server.
 
 ## Example (scripted)
 

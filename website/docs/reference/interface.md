@@ -20,8 +20,8 @@ This page describes the contract that every planner in embodiplan follows, and t
     - [`embodiplan/base.py`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L187-L270): `LLMBackend`
     - [`embodiplan/__init__.py`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/__init__.py#L98-L140): `REGISTRY` and `get`
 
-!!! warning "The default host is a remote server"
-    `DEFAULT_HOST` is `http://ollama.aistations.org` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). A planner built **without** `host=` sends its prompts to that server. For a local Ollama server, pass `host="http://localhost:11434"`. All examples on this page use a placeholder host (`http://127.0.0.1:1`) and replace `_chat` with a fake, so nothing leaves your machine.
+!!! warning "The default host is the local Ollama"
+    `DEFAULT_HOST` is `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). A planner built **without** `host=` sends its prompts to Ollama on the same machine. For a remote server, pass `host=` with its URL. All examples on this page use a placeholder host (`http://127.0.0.1:1`) and replace `_chat` with a fake, so nothing leaves your machine.
 
 ## The contract
 
@@ -187,11 +187,11 @@ except ValueError as e: print(e)
 
 ```text
 11 ['Direct', 'CoT', 'Few-Shot CoT', 'Self-Refine', 'ReAct', 'Hierarchical', 'LLM Router', 'Hierarchical Few-Shot', 'SAGE', 'LLM+P', 'SayCan']
-http://ollama.aistations.org
+http://localhost:11434
 Unknown method 'Foo'. Available: "Direct", "CoT", "Few-Shot CoT", "Self-Refine", "ReAct", "Hierarchical", "LLM Router", "Hierarchical Few-Shot", "SAGE", "LLM+P", "SayCan"
 ```
 
-The third line shows the default host in action: a planner built without `host=` points at the remote server. No request was sent, because nothing was generated.
+The third line shows the default host in action: a planner built without `host=` points at Ollama on the same machine. No request was sent, because nothing was generated.
 
 ### Shorthand factories
 

@@ -19,8 +19,8 @@ Every planner in embodiplan talks to a language model, and the algorithms differ
     - [`base.py:550-571`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L550-L571): `BasePlanner._chat`
     - [`base.py:471-472`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L471-L472): the token estimate
 
-!!! warning "The default host is a remote server"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). Pass `host="http://localhost:11434"` (or your own server) to keep prompts local.
+!!! warning "The default host is the local Ollama"
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). If no Ollama runs there, the call fails with a connection error. For a remote server, pass `host=` with its URL.
 
 ## One door: `_chat`
 
@@ -217,7 +217,7 @@ The router reports 2 calls although the second sent nothing (the skipped verific
 
 ## Failure modes
 
-- **Remote default host.** See the warning at the top. A planner without `host=` sends prompts to `http://ollama.aistations.org`.
+- **Default host is local.** See the warning at the top. A planner without `host=` sends prompts to Ollama on the same machine, `http://localhost:11434`; with no Ollama there, the call fails.
 - **`_chat` always re-raises.** What happens next depends on the planner. Direct returns `[]` and drops the error text; CoT keeps it in `extra["reasoning"]`; Self-Refine puts it in `extra["error"]` for a first-call failure. See the planner pages.
 - **Call counts can be higher than real requests.** The LLM Router counts a skipped verification.
 - **Estimated tokens.** On Ollama, when the server returns no counts, tokens are a rough `len // 4`. With a fake they are whatever the fake returns.

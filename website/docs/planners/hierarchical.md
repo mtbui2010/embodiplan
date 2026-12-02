@@ -19,7 +19,7 @@ These two planners split a task in two levels. The first LLM call turns the task
     - [retrieval helpers](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/my_planner.py#L48-L106)
     - registry keys: [`__init__.py`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/__init__.py#L104-L106)
 
-Both planners use the shared plan format and metrics from [Plan format and metrics](../concepts/plan-format.md), and the LLM transport described in [LLM calls](../concepts/llm-calls.md). A planner built without `host=` sends its prompts to the default host `http://ollama.aistations.org`. Pass `host=` (for example `http://localhost:11434`) to use a local server.
+Both planners use the shared plan format and metrics from [Plan format and metrics](../concepts/plan-format.md), and the LLM transport described in [LLM calls](../concepts/llm-calls.md). A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. Pass `host=` to use a remote server.
 
 ```mermaid
 flowchart LR

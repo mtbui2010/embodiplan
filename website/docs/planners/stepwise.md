@@ -14,7 +14,7 @@ Most planners ask the LLM for the whole plan in one call. The two planners on th
     - Every output below was run offline with a scripted LLM reply: the planner code runs, only the LLM text is fixed.
 
 !!! warning "Default host"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
 
 ## Comparison
 
@@ -266,7 +266,7 @@ The module header says what is not the same as the paper ([`saycan.py:18-25`](ht
 
 | name | type | default | meaning |
 |---|---|---|---|
-| `host`, `model`, `provider`, `api_key` | | base defaults | passed to `BasePlanner` (default host `http://ollama.aistations.org`) |
+| `host`, `model`, `provider`, `api_key` | | base defaults | passed to `BasePlanner` (default host `http://localhost:11434`) |
 | `max_steps` | int | `18` | cap on decoding turns |
 | `containers` | set[str] or None | `DEFAULT_CONTAINERS` | names that must be open for `PutIn` |
 

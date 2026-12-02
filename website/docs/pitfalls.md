@@ -12,7 +12,7 @@ This page lists the problems of embodiplan that were read in the code and, where
 
 !!! abstract "In this page"
     - Most failures do not raise. A planner usually catches the error and returns an empty plan with `parse_ok=False`. Always check `parse_ok` and `num_steps`.
-    - The default host is a remote server, and `provider="anthropic"` does not work.
+    - The default host is the local Ollama, and `provider="anthropic"` does not work.
     - `parse_ok=True` does not mean the plan is valid. Only the [action model](reference/action-model.md) checks rules.
 
 Links in the "Cause" lines use the pinned commit.
@@ -40,11 +40,11 @@ SAGE         | [] False 0 notes=''                                        extra=
 - **Avoid.** Use `ollama`, `openai` or `gemini`. Treat `parse_ok=False` with an empty plan as a failed call. To see the real error, call `planner._chat([...])` yourself. The same applies to a bad key or a closed server.
 - **Detail.** [LLM calls and cost](concepts/llm-calls.md), [Interface](reference/interface.md), [Single-call planners](planners/single-call.md).
 
-### The default host is remote
+### The default host is local
 
-- **Symptom.** A planner built without `host=` sends its prompts to `http://ollama.aistations.org`. Reproduced: `CoTPlanner(model="m").host` and `embodiplan.cot(model="m").host` both print `http://ollama.aistations.org`.
+- **Symptom.** A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. If no Ollama runs there, the call fails with a connection error. Reproduced: `CoTPlanner(model="m").host` and `embodiplan.cot(model="m").host` both print `http://localhost:11434`.
 - **Cause.** `DEFAULT_HOST` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)) is used by `BasePlanner` and by every factory in [`__init__.py`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/__init__.py#L152).
-- **Avoid.** Always pass `host=`, for example `host="http://localhost:11434"`.
+- **Avoid.** Assuming a remote server. For one, pass `host=`, for example `host="http://192.168.1.10:11434"`.
 - **Detail.** [Getting started](getting-started.md), [LLM calls and cost](concepts/llm-calls.md).
 
 ### Short names give the factory function, not the module
@@ -222,7 +222,7 @@ MemoryRetriever {'seed': 0, 'live': 0}
 | Pitfall | Visible sign | Check |
 |---|---|---|
 | `anthropic` provider | `[]`, `parse_ok=False`, no exception | provider name; `_chat` by hand |
-| Remote default host | prompts leave your machine | pass `host=` |
+| Default host is local | no Ollama here: connection error | pass `host=` for a remote server |
 | Short names are functions | patch has no effect | `sys.modules` |
 | No `seed` | different runs | set `_backend.seed` |
 | Estimated tokens (Ollama) | round numbers | do not trust |

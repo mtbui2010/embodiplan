@@ -114,7 +114,7 @@ def check_connection(provider: str, host: str, model: str, api_key: str) -> tupl
     if provider == "ollama":
         try:
             url = host.rstrip("/") + "/api/tags"
-            # Some reverse proxies (e.g. ollama.aistations.org) reject the
+            # Some reverse proxies in front of a remote Ollama reject the
             # default "Python-urllib/x.y" User-Agent with HTTP 403. Send a
             # browser-ish UA so the pre-flight check matches what the actual
             # requests-based chat in base.py already gets through with.

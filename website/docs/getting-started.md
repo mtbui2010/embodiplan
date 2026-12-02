@@ -10,7 +10,7 @@ This page takes you from nothing to a first plan. You install the package, pick 
 !!! abstract "In this page"
     - Install from a clone or from GitHub. Python 3.10 or newer.
     - Backends are `ollama`, `openai` and `gemini`. `anthropic` is not supported.
-    - The default host is a remote server. Pass `host=` for a local one.
+    - The default host is the local Ollama. Pass `host=` for a remote server.
     - You can run and test everything offline by replacing `_chat`.
 
 !!! code "Where in the code"
@@ -69,8 +69,8 @@ It prints `11`, the number of planners.
 
 `provider="anthropic"` is not supported: the backend raises `ValueError`, but a planner hides it and returns an empty plan (see the last section). Details are in [LLM calls and cost](concepts/llm-calls.md).
 
-!!! warning "The default host is a remote server"
-    A planner built without `host=` sends its prompts to `http://ollama.aistations.org`. For a server on your machine, pass `host="http://localhost:11434"`.
+!!! warning "The default host is the local Ollama"
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. For a remote server, pass `host=` with its URL.
 
 ## 3. The call with a real model (not run)
 
