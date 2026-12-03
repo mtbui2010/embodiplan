@@ -14,7 +14,7 @@ Most planners ask the LLM for the whole plan in one call. The two planners on th
     - Every output below was run offline with a scripted LLM reply: the planner code runs, only the LLM text is fixed.
 
 !!! warning "Default host"
-    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
 
 ## Comparison
 

@@ -7,6 +7,8 @@ hide:
 
 **Turn a household task into a checked, step-by-step robot plan with an LLM, using one interface for 11 planning algorithms.**
 
+In the [robot-as-a-body picture](https://mtbui2010.github.io/robot_agent/start/body/#understanding), embodiplan is part of **Understanding**, the part that thinks out a plan: see [where it fits](where-it-fits.md).
+
 You give a planner a task in words ("make coffee"), a short description of the scene, and the names of the objects the robot can see. You get back a list of steps such as `MoveTo Kitchen`, `Find Mug`, `Pick Mug`, plus metrics (LLM calls, tokens, time). This is useful because you can compare algorithms with one call, and because some planners check each plan with a symbolic action model before they return it.
 
 ```mermaid
@@ -47,7 +49,7 @@ planner = get("Direct", host="http://localhost:11434")   # not run: needs a runn
 ```
 
 !!! warning "Default host"
-    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). Pass `host=` for a remote server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). Pass `host=` for a remote server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
 
 ## What it gives you
 

@@ -36,7 +36,7 @@ A single-call planner asks the LLM once and turns the reply into a plan. It does
 All three are built with `host, model, provider, api_key` and nothing else ([`BasePlanner.__init__`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L537-L548)). The shorthand functions `embodiplan.direct()`, `cot()` and `few_shot()` do the same ([`__init__.py`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/__init__.py#L152-L167)).
 
 !!! warning "The default host is the local Ollama"
-    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). For a local server pass `host="http://localhost:11434"`. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError`.
 
 Two things are the same for all three planners:
 

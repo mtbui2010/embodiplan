@@ -43,7 +43,7 @@ SAGE         | [] False 0 notes=''                                        extra=
 ### The default host is local
 
 - **Symptom.** A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434`. If no Ollama runs there, the call fails with a connection error. Reproduced: `CoTPlanner(model="m").host` and `embodiplan.cot(model="m").host` both print `http://localhost:11434`.
-- **Cause.** `DEFAULT_HOST` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)) is used by `BasePlanner` and by every factory in [`__init__.py`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/__init__.py#L152).
+- **Cause.** `DEFAULT_HOST` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)) is used by `BasePlanner` and by every factory in [`__init__.py`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/__init__.py#L152).
 - **Avoid.** Assuming a remote server. For one, pass `host=`, for example `host="http://192.168.1.10:11434"`.
 - **Detail.** [Getting started](getting-started.md), [LLM calls and cost](concepts/llm-calls.md).
 

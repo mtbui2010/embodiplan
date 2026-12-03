@@ -37,7 +37,7 @@ The critic here is text only. It does not run the symbolic checks from [Symbolic
 | Tests in the repo | none | none |
 
 !!! warning "Default host"
-    Without `host=`, a planner sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). Pass `host="http://localhost:11434"` for a local Ollama server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError` ([`base.py:270`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L270)). Docstrings that mention Claude or Anthropic are wrong.
+    Without `host=`, a planner sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). Pass `host="http://localhost:11434"` for a local Ollama server. The backends are `ollama`, `openai` and `gemini`; `provider="anthropic"` raises `ValueError` ([`base.py:270`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L270)). Docstrings that mention Claude or Anthropic are wrong.
 
 ## Self-Refine
 

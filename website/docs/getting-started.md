@@ -15,7 +15,7 @@ This page takes you from nothing to a first plan. You install the package, pick 
 
 !!! code "Where in the code"
     - [`__init__.py:113-140`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/__init__.py#L113-L140): `get`
-    - [`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23): `DEFAULT_HOST`
+    - [`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22): `DEFAULT_HOST`
     - [`base.py:260-270`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L260-L270): the provider dispatch and its `ValueError`
     - [`pyproject.toml`](https://github.com/mtbui2010/embodiplan/blob/76da520/pyproject.toml): version, Python and dependencies
 
@@ -29,7 +29,7 @@ flowchart LR
 
 ## 1. Install
 
-`pyproject.toml` names the package `embodiplan` (version `0.2.7`) and requires Python `>=3.10`. The core dependencies are `ollama>=0.2.0` and `requests>=2.31.0`.
+`pyproject.toml` names the package `embodiplan` (version `0.2.8`) and requires Python `>=3.10`. The core dependencies are `ollama>=0.2.0` and `requests>=2.31.0`.
 
 === "From a clone"
 

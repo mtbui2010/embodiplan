@@ -21,7 +21,7 @@ This page describes the contract that every planner in embodiplan follows, and t
     - [`embodiplan/__init__.py`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/__init__.py#L98-L140): `REGISTRY` and `get`
 
 !!! warning "The default host is the local Ollama"
-    `DEFAULT_HOST` is `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/76da520/embodiplan/base.py#L23)). A planner built **without** `host=` sends its prompts to Ollama on the same machine. For a remote server, pass `host=` with its URL. All examples on this page use a placeholder host (`http://127.0.0.1:1`) and replace `_chat` with a fake, so nothing leaves your machine.
+    `DEFAULT_HOST` is `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). A planner built **without** `host=` sends its prompts to Ollama on the same machine. For a remote server, pass `host=` with its URL. All examples on this page use a placeholder host (`http://127.0.0.1:1`) and replace `_chat` with a fake, so nothing leaves your machine.
 
 ## The contract
 

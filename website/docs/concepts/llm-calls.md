@@ -20,7 +20,7 @@ Every planner in embodiplan talks to a language model, and the algorithms differ
     - [`base.py:471-472`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L471-L472): the token estimate
 
 !!! warning "The default host is the local Ollama"
-    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:23`](https://github.com/mtbui2010/embodiplan/blob/a69064255c69/embodiplan/base.py#L23)). If no Ollama runs there, the call fails with a connection error. For a remote server, pass `host=` with its URL.
+    A planner built without `host=` sends its prompts to Ollama on the same machine, `http://localhost:11434` ([`base.py:22`](https://github.com/mtbui2010/embodiplan/blob/7ad4ae2/embodiplan/base.py#L22)). If no Ollama runs there, the call fails with a connection error. For a remote server, pass `host=` with its URL.
 
 ## One door: `_chat`
 
